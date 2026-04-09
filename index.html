@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LexIntel AI | Legal Research & Compliance Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(135deg, #050816, #0b1120, #0f172a);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1300px;
+            margin: auto;
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            backdrop-filter: blur(18px);
+            background: rgba(8, 15, 30, 0.7);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #60a5fa, #8b5cf6, #22d3ee);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #cbd5e1;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: white;
+        }
+
+        .btn {
+            padding: 12px 22px;
+            border-radius: 14px;
+            font-weight: 600;
+            transition: 0.3s ease;
+            cursor: pointer;
+            display: inline-block;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: white;
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 40px rgba(99, 102, 241, 0.45);
+        }
+
+        .btn-secondary {
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: white;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .hero {
+            padding: 90px 0 70px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 10px 18px;
+            background: rgba(59, 130, 246, 0.12);
+            border: 1px solid rgba(96, 165, 250, 0.25);
+            border-radius: 999px;
+            color: #93c5fd;
+            font-size: 0.9rem;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-size: 3.7rem;
+            line-height: 1.1;
+            font-weight: 900;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(90deg, #60a5fa, #a78bfa, #22d3ee);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: #cbd5e1;
+            font-size: 1.08rem;
+            line-height: 1.8;
+            margin-bottom: 32px;
+            max-width: 620px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .hero-card,
+        .feature-card,
+        .stat-card,
+        .use-card,
+        .price-card,
+        .analysis-box,
+        .sidebar,
+        .dash-card,
+        .search-box,
+        .chat-box,
+        .upload-box,
+        .brief-box,
+        .activity-box {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(16px);
+            border-radius: 28px;
+            padding: 28px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .mini-top {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 22px;
+            align-items: center;
+        }
+
+        .mini-pill {
+            background: rgba(34, 197, 94, 0.15);
+            color: #86efac;
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        .hero-box {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 22px;
+            padding: 20px;
+            margin-bottom: 18px;
+        }
+
+        .hero-box h4 {
+            color: #e2e8f0;
+            margin-bottom: 12px;
+            font-size: 1rem;
+        }
+
+        .hero-box p {
+            margin: 0;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: #94a3b8;
+        }
+
+        section {
+            padding: 90px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 55px;
+        }
+
+        .section-title h2 {
+            font-size: 2.6rem;
+            margin-bottom: 14px;
+        }
+
+        .section-title p {
+            color: #94a3b8;
+            max-width: 720px;
+            margin: auto;
+            line-height: 1.8;
+        }
+
+        .stats-grid,
+        .features-grid,
+        .use-grid,
+        .pricing-grid,
+        .dash-top,
+        .analysis-grid,
+        .tool-grid {
+            display: grid;
+            gap: 24px;
+        }
+
+        .stats-grid {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .features-grid,
+        .use-grid,
+        .pricing-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .dash-top {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .analysis-grid,
+        .tool-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .stat-card h2,
+        .dash-card h2 {
+            font-size: 2rem;
+            color: #60a5fa;
+            margin-bottom: 8px;
+        }
+
+        .stat-card p,
+        .dash-card h4,
+        .feature-card p,
+        .use-card p,
+        .price-card p,
+        .analysis-item p,
+        .activity-item,
+        .chat-msg,
+        .result-card p {
+            color: #94a3b8;
+            line-height: 1.8;
+        }
+
+        .feature-icon {
+            width: 58px;
+            height: 58px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.25), rgba(139, 92, 246, 0.25));
+            font-size: 1.5rem;
+            margin-bottom: 18px;
+        }
+
+        .dashboard-preview {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 24px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 30px;
+            padding: 24px;
+        }
+
+        .sidebar ul {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .sidebar ul li {
+            padding: 14px 16px;
+            border-radius: 16px;
+            margin-bottom: 10px;
+            color: #cbd5e1;
+            transition: 0.3s;
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .sidebar ul li.active,
+        .sidebar ul li:hover {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.18), rgba(139, 92, 246, 0.18));
+            color: white;
+        }
+
+        .dashboard-main {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .analysis-item,
+        .result-card,
+        .activity-item {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 18px;
+            padding: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            margin-top: 12px;
+        }
+
+        .analysis-item h4,
+        .result-card h4 {
+            color: #60a5fa;
+            margin-bottom: 8px;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.04);
+            color: white;
+            margin-top: 12px;
+            margin-bottom: 16px;
+            outline: none;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .chat-messages {
+            max-height: 320px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+            padding-right: 8px;
+        }
+
+        .chat-msg {
+            padding: 14px 16px;
+            border-radius: 16px;
+            margin-bottom: 12px;
+            line-height: 1.7;
+        }
+
+        .user-msg {
+            background: rgba(59, 130, 246, 0.15);
+            border: 1px solid rgba(96, 165, 250, 0.2);
+        }
+
+        .bot-msg {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .price-card.popular {
+            border: 1px solid rgba(96, 165, 250, 0.4);
+            transform: scale(1.03);
+        }
+
+        .tag {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .price {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin: 12px 0 18px;
+            color: #60a5fa;
+        }
+
+        .price-card ul {
+            list-style: none;
+            margin: 24px 0;
+        }
+
+        .price-card ul li {
+            margin-bottom: 14px;
+            color: #cbd5e1;
+        }
+
+        .cta-box {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(139, 92, 246, 0.15));
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 34px;
+            padding: 60px 30px;
+            text-align: center;
+        }
+
+        footer {
+            padding: 40px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            text-align: center;
+            color: #94a3b8;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            padding: 20px;
+        }
+
+        .modal-content {
+            width: 100%;
+            max-width: 700px;
+            background: #0f172a;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 28px;
+            padding: 30px;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 18px;
+            right: 22px;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #94a3b8;
+        }
+
+        @media (max-width: 1100px) {
+
+            .hero-grid,
+            .dashboard-preview,
+            .stats-grid,
+            .features-grid,
+            .use-grid,
+            .pricing-grid,
+            .dash-top,
+            .analysis-grid,
+            .tool-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .dashboard-preview {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+
+            .hero-grid,
+            .stats-grid,
+            .features-grid,
+            .use-grid,
+            .pricing-grid,
+            .dash-top,
+            .analysis-grid,
+            .tool-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="container nav-wrapper">
+            <div class="logo">LexIntel AI</div>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#dashboard">Dashboard</a>
+                <a href="#tools">Tools</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#contact" class="btn btn-primary">Book Demo</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container hero-grid">
+            <div>
+                <div class="badge">⚖️ AI-Powered Legal Research & Compliance Assistant</div>
+                <h1>Transform <span>Legal Research</span> with Intelligent AI Workflows</h1>
+                <p>
+                    Search cases, generate legal briefs, analyze uploaded documents,
+                    and use AI legal chat in one modern legal-tech platform.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#dashboard" class="btn btn-primary">Explore Dashboard</a>
+                    <a href="#tools" class="btn btn-secondary">Try Tools</a>
+                </div>
+            </div>
+
+            <div class="hero-card">
+                <div class="mini-top">
+                    <h3>Case Analysis Engine</h3>
+                    <span class="mini-pill">AI Active</span>
+                </div>
+
+                <div class="hero-box">
+                    <h4>📄 Uploaded Document</h4>
+                    <p id="heroUploadText">No document uploaded yet.</p>
+                </div>
+
+                <div class="hero-box">
+                    <h4>🧠 AI Summary</h4>
+                    <p id="heroSummaryText">AI summary will appear here after analysis.</p>
+                </div>
+
+                <div class="hero-box">
+                    <h4>📚 Precedent Match</h4>
+                    <p id="heroPrecedentText">Search legal topics to discover relevant cases.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="container stats-grid">
+            <div class="stat-card">
+                <h2 id="statSearches">0</h2>
+                <p>Case Searches</p>
+            </div>
+            <div class="stat-card">
+                <h2 id="statUploads">0</h2>
+                <p>Documents Uploaded</p>
+            </div>
+            <div class="stat-card">
+                <h2 id="statBriefs">0</h2>
+                <p>Briefs Generated</p>
+            </div>
+            <div class="stat-card">
+                <h2 id="statChats">0</h2>
+                <p>AI Chat Requests</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Core Legal Intelligence Features</h2>
+                <p>LexIntel AI combines legal research, drafting, compliance review, and AI assistance into one
+                    platform.</p>
+            </div>
+
+            <div class="features-grid">
+
+                <!-- Feature 1 -->
+                <div class="feature-card">
+                    <div class="feature-icon">📄</div>
+                    <h3>Case Summary Generator</h3>
+                    <p>Enter a legal case name to generate a quick AI-style summary.</p>
+                    <input type="text" id="summaryInput" placeholder="Enter case name..." />
+                    <button class="btn btn-primary" onclick="generateCaseSummary()">Generate Summary</button>
+                    <div id="summaryResult"></div>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="feature-card">
+                    <div class="feature-icon">⚖️</div>
+                    <h3>Legal Brief Builder</h3>
+                    <p>Enter a legal issue and get a mini legal brief structure instantly.</p>
+                    <input type="text" id="briefBuilderInput" placeholder="Enter legal issue..." />
+                    <button class="btn btn-primary" onclick="buildMiniBrief()">Build Brief</button>
+                    <div id="briefBuilderResult"></div>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="feature-card">
+                    <div class="feature-icon">📚</div>
+                    <h3>Case Search</h3>
+                    <p>Search legal topics like negligence, Article 21, judicial review, and more.</p>
+                    <input type="text" id="featureCaseSearchInput" placeholder="Search legal topic..." />
+                    <button class="btn btn-primary" onclick="featureCaseSearch()">Search</button>
+                    <div id="featureCaseSearchResult"></div>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Compliance Analyzer</h3>
+                    <p>Enter a policy, contract, or compliance topic to get AI risk notes.</p>
+                    <input type="text" id="complianceInput" placeholder="Enter compliance topic..." />
+                    <button class="btn btn-primary" onclick="analyzeCompliance()">Analyze</button>
+                    <div id="complianceResult"></div>
+                </div>
+
+                <!-- Feature 5 -->
+                <div class="feature-card">
+                    <div class="feature-icon">💬</div>
+                    <h3>AI Legal Chat</h3>
+                    <p>Ask a legal question and receive a mini AI legal answer instantly.</p>
+                    <input type="text" id="featureChatInput" placeholder="Ask a legal question..." />
+                    <button class="btn btn-primary" onclick="featureLegalChat()">Ask AI</button>
+                    <div id="featureChatResult"></div>
+                </div>
+
+                <!-- Feature 6 -->
+                <div class="feature-card">
+                    <div class="feature-icon">📝</div>
+                    <h3>Document Upload Insight</h3>
+                    <p>Enter a document type to simulate AI legal document analysis.</p>
+                    <input type="text" id="docInsightInput" placeholder="Example: Contract, Notice, Petition..." />
+                    <button class="btn btn-primary" onclick="documentInsight()">Analyze</button>
+                    <div id="docInsightResult"></div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="dashboard">
+        <div class="container">
+            <div class="section-title">
+                <h2>Working Legal Dashboard</h2>
+                <p>This dashboard updates automatically when users search, upload, generate briefs, and use AI chat.</p>
+            </div>
+
+            <div class="dashboard-preview">
+                <div class="sidebar">
+                    <h3>Workspace</h3>
+                    <ul id="workspaceMenu">
+                        <li class="active" onclick="scrollToSection('dashboard', this)">Dashboard</li>
+                        <li onclick="scrollToSection('caseSearchTool', this)">Case Search</li>
+                        <li onclick="scrollToSection('uploadTool', this)">Upload Documents</li>
+                        <li onclick="scrollToSection('briefTool', this)">Legal Briefs</li>
+                        <li onclick="scrollToSection('chatTool', this)">AI Legal Chat</li>
+                        <li onclick="scrollToSection('pricing', this)">Pricing & Demo</li>
+                    </ul>
+                </div>
+
+                <div class="dashboard-main">
+                    <div class="dash-top">
+                        <div class="dash-card">
+                            <h4>Searches</h4>
+                            <h2 id="dashSearches">0</h2>
+                        </div>
+                        <div class="dash-card">
+                            <h4>Uploads</h4>
+                            <h2 id="dashUploads">0</h2>
+                        </div>
+                        <div class="dash-card">
+                            <h4>Briefs</h4>
+                            <h2 id="dashBriefs">0</h2>
+                        </div>
+                        <div class="dash-card">
+                            <h4>Chats</h4>
+                            <h2 id="dashChats">0</h2>
+                        </div>
+                    </div>
+
+                    <div class="activity-box">
+                        <h3>Recent Activity</h3>
+                        <div id="activityFeed">
+                            <div class="activity-item">No activity yet. Start using the tools below.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tools">
+        <div class="container">
+            <div class="section-title">
+                <h2>Interactive Legal AI Tools</h2>
+                <p>Try working frontend demo tools for case search, chatbot, document upload, and legal brief
+                    generation.</p>
+            </div>
+
+            <div class="tool-grid">
+                <div class="search-box" id="caseSearchTool">
+                    <h3>🔎 Legal Case Search</h3>
+                    <input type="text" id="caseSearchInput"
+                        placeholder="Search: negligence, article 21, judicial review..." />
+                    <button class="btn btn-primary" onclick="searchCases()">Search Cases</button>
+                    <div id="searchResults"></div>
+                </div>
+
+                <div class="chat-box" id="chatTool">
+                    <h3>💬 AI Legal Chatbot</h3>
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="chat-msg bot-msg">Hello! Ask me legal questions like “What is negligence?” or
+                            “Explain Article 21”.</div>
+                    </div>
+                    <input type="text" id="chatInput" placeholder="Ask a legal question..." />
+                    <button class="btn btn-primary" onclick="sendChat()">Send</button>
+                </div>
+
+                <div class="upload-box" id="uploadTool">
+                    <h3>📤 Upload Legal Document</h3>
+                    <input type="file" id="fileUpload" />
+                    <button class="btn btn-primary" onclick="uploadDocument()">Analyze Document</button>
+                    <div id="uploadResult"></div>
+                </div>
+
+                <div class="brief-box" id="briefTool">
+                    <h3>📝 Legal Brief Generator</h3>
+                    <input type="text" id="briefTitle" placeholder="Enter case title" />
+                    <textarea id="briefFacts" placeholder="Enter facts / issues of the case"></textarea>
+                    <button class="btn btn-primary" onclick="generateBrief()">Generate Brief</button>
+                    <div id="briefResult"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing">
+        <div class="container">
+            <div class="section-title">
+                <h2>Flexible Plans for Legal Workflows</h2>
+                <p>Choose the right LexIntel AI plan for legal research, drafting, and compliance analysis.</p>
+            </div>
+
+            <div class="pricing-grid">
+                <div class="price-card">
+                    <h3>Starter</h3>
+                    <div class="price">₹499</div>
+                    <p>Best for students and individual users.</p>
+                    <ul>
+                        <li>✔ Case Search</li>
+                        <li>✔ Basic AI Legal Chat</li>
+                        <li>✔ Upload Legal Docs</li>
+                        <li>✔ Summary Tools</li>
+                    </ul>
+                    <button class="btn btn-secondary" onclick="openModal('Starter')">Choose Plan</button>
+                </div>
+
+                <div class="price-card popular">
+                    <div class="tag">Popular</div>
+                    <h3>Professional</h3>
+                    <div class="price">₹1499</div>
+                    <p>Perfect for lawyers and legal teams.</p>
+                    <ul>
+                        <li>✔ Legal Brief Generator</li>
+                        <li>✔ Precedent Search</li>
+                        <li>✔ Compliance Analysis</li>
+                        <li>✔ Citation Drafting</li>
+                    </ul>
+                    <button class="btn btn-primary" onclick="openModal('Professional')">Choose Plan</button>
+                </div>
+
+                <div class="price-card">
+                    <h3>Enterprise</h3>
+                    <div class="price">Custom</div>
+                    <p>Built for organizations and scale.</p>
+                    <ul>
+                        <li>✔ Team Collaboration</li>
+                        <li>✔ Advanced Workflows</li>
+                        <li>✔ Multi-user Access</li>
+                        <li>✔ Priority Support</li>
+                    </ul>
+                    <button class="btn btn-secondary" onclick="openModal('Enterprise')">Contact Sales</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <div class="cta-box">
+                <h2>Ready to Build Smarter Legal Workflows?</h2>
+                <p>Book a product demo and explore how LexIntel AI can accelerate legal research and compliance
+                    workflows.</p>
+                <div class="hero-buttons" style="justify-content:center;">
+                    <button class="btn btn-primary" onclick="openModal('Book Demo')">Book Demo</button>
+                    <button class="btn btn-secondary" onclick="openModal('Custom Plan')">Request Demo</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 LexIntel AI. All rights reserved. | AI Legal Research & Compliance Platform</p>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div class="modal" id="demoModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 style="margin-bottom: 10px;">Request Demo / Plan Signup</h2>
+            <p style="color:#94a3b8; margin-bottom:20px;">Fill in your details below.</p>
+
+            <form id="demoForm">
+                <input type="text" id="demoName" placeholder="Full Name" required />
+                <input type="email" id="demoEmail" placeholder="Email Address" required />
+                <input type="text" id="demoPhone" placeholder="Phone Number" required />
+                <input type="text" id="demoCompany" placeholder="Company / Institution" />
+                <input type="text" id="demoRole" placeholder="Role (Lawyer / Student / Legal Team)" />
+                <input type="text" id="selectedPlan" placeholder="Selected Plan" readonly />
+                <textarea id="demoMessage" placeholder="Your message / requirements"></textarea>
+                <button type="submit" class="btn btn-primary">Submit Request</button>
+            </form>
+
+            <div id="demoSuccess" class="hidden" style="margin-top:20px; color:#86efac; font-weight:600;">
+                Demo request submitted successfully!
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let stats = {
+            searches: 0,
+            uploads: 0,
+            briefs: 0,
+            chats: 0
+        };
+
+        const legalCases = {
+            negligence: [
+                {
+                    title: "Donoghue v Stevenson",
+                    summary: "Established the modern law of negligence and duty of care."
+                },
+                {
+                    title: "Caparo Industries plc v Dickman",
+                    summary: "Introduced the three-part test for duty of care."
+                }
+            ],
+            "article 21": [
+                {
+                    title: "Maneka Gandhi v Union of India",
+                    summary: "Expanded the meaning of Article 21 to include due process and personal liberty."
+                },
+                {
+                    title: "Francis Coralie Mullin v Administrator",
+                    summary: "Held that the right to life includes dignity and humane conditions."
+                }
+            ],
+            "judicial review": [
+                {
+                    title: "Kesavananda Bharati v State of Kerala",
+                    summary: "Recognized judicial review as part of the Constitution’s basic structure."
+                },
+                {
+                    title: "Minerva Mills v Union of India",
+                    summary: "Reaffirmed limits on constitutional amendments through judicial review."
+                }
+            ],
+            "constitutional law": [
+                {
+                    title: "Kesavananda Bharati v State of Kerala",
+                    summary: "Landmark constitutional law case establishing the basic structure doctrine."
+                },
+                {
+                    title: "S.R. Bommai v Union of India",
+                    summary: "Important constitutional case on federalism and Article 356."
+                }
+            ]
+        };
+
+        const chatbotReplies = {
+            "what is negligence": "Negligence is a legal concept where a person fails to exercise reasonable care, causing harm to another person.",
+            "explain article 21": "Article 21 of the Indian Constitution protects life and personal liberty. Courts have interpreted it broadly to include dignity, privacy, and due process.",
+            "how to write legal brief": "A legal brief usually includes case title, facts, issues, applicable law, arguments, precedents, reasoning, and conclusion.",
+            "what is judicial review": "Judicial review is the power of courts to examine laws and government actions and strike them down if they violate the Constitution."
+        };
+
+        function scrollToSection(sectionId, menuItem) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth' });
+
+                // Update active menu item
+                const menuItems = document.querySelectorAll("#workspaceMenu li");
+                menuItems.forEach(item => item.classList.remove("active"));
+                menuItem.classList.add("active");
+            }
+        }
+
+        function updateDashboard() {
+            document.getElementById("statSearches").innerText = stats.searches;
+            document.getElementById("statUploads").innerText = stats.uploads;
+            document.getElementById("statBriefs").innerText = stats.briefs;
+            document.getElementById("statChats").innerText = stats.chats;
+
+            document.getElementById("dashSearches").innerText = stats.searches;
+            document.getElementById("dashUploads").innerText = stats.uploads;
+            document.getElementById("dashBriefs").innerText = stats.briefs;
+            document.getElementById("dashChats").innerText = stats.chats;
+        }
+
+        function addActivity(text) {
+            const feed = document.getElementById("activityFeed");
+            if (feed.innerText.includes("No activity yet")) {
+                feed.innerHTML = "";
+            }
+            const item = document.createElement("div");
+            item.className = "activity-item";
+            item.innerText = text;
+            feed.prepend(item);
+        }
+
+        function searchCases() {
+            const query = document.getElementById("caseSearchInput").value.trim().toLowerCase();
+            const resultsBox = document.getElementById("searchResults");
+            resultsBox.innerHTML = "";
+
+            if (!query) {
+                resultsBox.innerHTML = `<div class="result-card"><p>Please enter a legal topic to search.</p></div>`;
+                return;
+            }
+
+            stats.searches++;
+            updateDashboard();
+            addActivity(`🔎 Case search performed for "${query}"`);
+            document.getElementById("heroPrecedentText").innerText = `Relevant precedents searched for "${query}".`;
+
+            const results = legalCases[query];
+            if (results) {
+                results.forEach(item => {
+                    resultsBox.innerHTML += `
+            <div class="result-card">
+              <h4>${item.title}</h4>
+              <p>${item.summary}</p>
+            </div>
+          `;
+                });
+            } else {
+                resultsBox.innerHTML = `<div class="result-card"><p>No direct matches found. Try: negligence, article 21, judicial review, constitutional law.</p></div>`;
+            }
+        }
+
+        function sendChat() {
+            const input = document.getElementById("chatInput");
+            const message = input.value.trim();
+            const chatBox = document.getElementById("chatMessages");
+
+            if (!message) return;
+
+            chatBox.innerHTML += `<div class="chat-msg user-msg">${message}</div>`;
+
+            const reply = chatbotReplies[message.toLowerCase()] || "This legal query is noted. In the full backend version, AI would provide a detailed legal explanation and citation-backed response.";
+            chatBox.innerHTML += `<div class="chat-msg bot-msg">${reply}</div>`;
+
+            stats.chats++;
+            updateDashboard();
+            addActivity(`💬 AI legal chatbot used for "${message}"`);
+
+            chatBox.scrollTop = chatBox.scrollHeight;
+            input.value = "";
+        }
+
+        function uploadDocument() {
+            const fileInput = document.getElementById("fileUpload");
+            const result = document.getElementById("uploadResult");
+
+            if (!fileInput.files.length) {
+                result.innerHTML = `<div class="result-card"><p>Please select a legal document to upload.</p></div>`;
+                return;
+            }
+
+            const file = fileInput.files[0];
+            stats.uploads++;
+            updateDashboard();
+            addActivity(`📤 Uploaded document: ${file.name}`);
+
+            const analysis = `
+        <div class="result-card">
+          <h4>Uploaded File</h4>
+          <p><strong>${file.name}</strong></p>
+          <h4 style="margin-top:12px;">AI Legal Analysis</h4>
+          <p>This uploaded document appears to involve contractual/legal obligations, dispute interpretation, and potential statutory relevance. A full backend version would extract facts, issues, laws, and precedents automatically.</p>
+        </div>
+      `;
+
+            result.innerHTML = analysis;
+            document.getElementById("heroUploadText").innerText = `${file.name} successfully uploaded and analyzed.`;
+            document.getElementById("heroSummaryText").innerText = "Preliminary legal analysis generated from uploaded document.";
+        }
+
+        function generateBrief() {
+            const title = document.getElementById("briefTitle").value.trim();
+            const facts = document.getElementById("briefFacts").value.trim();
+            const output = document.getElementById("briefResult");
+
+            if (!title || !facts) {
+                output.innerHTML = `<div class="result-card"><p>Please enter both case title and facts/issues.</p></div>`;
+                return;
+            }
+
+            stats.briefs++;
+            updateDashboard();
+            addActivity(`📝 Legal brief generated for "${title}"`);
+
+            output.innerHTML = `
+        <div class="result-card">
+          <h4>Generated Legal Brief</h4>
+          <p><strong>Case Title:</strong> ${title}</p>
+          <p><strong>Facts:</strong> ${facts}</p>
+          <p><strong>Issues:</strong> Whether the facts disclose a legal dispute requiring judicial interpretation and statutory application.</p>
+          <p><strong>Applicable Law:</strong> Relevant statutory and judicial principles would apply based on the facts presented.</p>
+          <p><strong>Arguments:</strong> The party may rely on documentary evidence, legal obligations, and judicial precedent to support their position.</p>
+          <p><strong>Conclusion:</strong> This matter presents arguable legal grounds and may benefit from structured legal analysis and precedent support.</p>
+        </div>
+      `;
+        }
+
+        function generateCaseSummary() {
+            const input = document.getElementById("summaryInput").value.trim();
+            const result = document.getElementById("summaryResult");
+            if (!input) {
+                result.innerHTML = `<div class="result-card"><p>Please enter a case name.</p></div>`;
+                return;
+            }
+            const found = Object.values(legalCases).flat().find(caseItem => caseItem.title.toLowerCase().includes(input.toLowerCase()));
+            const summary = found ? found.summary : `A concise AI-style summary for "${input}" would highlight the facts, legal issue, applicable law, and key holding.`;
+            result.innerHTML = `
+        <div class="result-card">
+          <h4>Case Summary</h4>
+          <p>${summary}</p>
+        </div>
+      `;
+        }
+
+        function buildMiniBrief() {
+            const input = document.getElementById("briefBuilderInput").value.trim();
+            const result = document.getElementById("briefBuilderResult");
+            if (!input) {
+                result.innerHTML = `<div class="result-card"><p>Please enter a legal issue.</p></div>`;
+                return;
+            }
+            result.innerHTML = `
+        <div class="result-card">
+          <h4>Mini Legal Brief</h4>
+          <p><strong>Issue:</strong> Whether ${input.toLowerCase()} gives rise to legal liability or compliance obligations.</p>
+          <p><strong>Facts:</strong> Identify the relevant actors, events, and legal relationship.</p>
+          <p><strong>Applicable Law:</strong> Analyze statutes, case law, and regulatory standards tied to the issue.</p>
+          <p><strong>Argument:</strong> Present both plaintiff and defendant positions based on the legal issue.</p>
+          <p><strong>Conclusion:</strong> Summarize the likely outcome and recommendation for legal action.</p>
+        </div>
+      `;
+        }
+
+        function featureCaseSearch() {
+            const query = document.getElementById("featureCaseSearchInput").value.trim().toLowerCase();
+            const resultsBox = document.getElementById("featureCaseSearchResult");
+            resultsBox.innerHTML = "";
+            if (!query) {
+                resultsBox.innerHTML = `<div class="result-card"><p>Please enter a legal topic to search.</p></div>`;
+                return;
+            }
+            const results = legalCases[query] || [];
+            if (results.length) {
+                results.forEach(item => {
+                    resultsBox.innerHTML += `
+            <div class="result-card">
+              <h4>${item.title}</h4>
+              <p>${item.summary}</p>
+            </div>
+          `;
+                });
+            } else {
+                resultsBox.innerHTML = `<div class="result-card"><p>No direct matches found. Try: negligence, article 21, judicial review, constitutional law.</p></div>`;
+            }
+        }
+
+        function analyzeCompliance() {
+            const input = document.getElementById("complianceInput").value.trim();
+            const result = document.getElementById("complianceResult");
+            if (!input) {
+                result.innerHTML = `<div class="result-card"><p>Please enter a compliance topic.</p></div>`;
+                return;
+            }
+            result.innerHTML = `
+        <div class="result-card">
+          <h4>Compliance Insight</h4>
+          <p>For "${input}", review obligations, document controls, and risk areas. Ensure clear policies, documentation, and escalation paths are in place.</p>
+        </div>
+      `;
+        }
+
+        function featureLegalChat() {
+            const input = document.getElementById("featureChatInput").value.trim();
+            const result = document.getElementById("featureChatResult");
+            if (!input) {
+                result.innerHTML = `<div class="result-card"><p>Please ask a legal question.</p></div>`;
+                return;
+            }
+            const reply = chatbotReplies[input.toLowerCase()] || `In the full app, AI would answer: \"${input}\" with issue analysis, applicable law, and recommendation.`;
+            result.innerHTML = `
+        <div class="result-card">
+          <h4>AI Legal Chat Answer</h4>
+          <p>${reply}</p>
+        </div>
+      `;
+        }
+
+        function documentInsight() {
+            const input = document.getElementById("docInsightInput").value.trim();
+            const result = document.getElementById("docInsightResult");
+            if (!input) {
+                result.innerHTML = `<div class="result-card"><p>Please enter a document type.</p></div>`;
+                return;
+            }
+            result.innerHTML = `
+        <div class="result-card">
+          <h4>Document Insight</h4>
+          <p>For a ${input.toLowerCase()}, the AI would look for key terms, obligations, deadlines, and compliance risks relevant to the document type.</p>
+        </div>
+      `;
+        }
+
+        function openModal(plan) {
+            document.getElementById("demoModal").style.display = "flex";
+            document.getElementById("selectedPlan").value = plan;
+            document.getElementById("demoSuccess").classList.add("hidden");
+        }
+
+        function closeModal() {
+            document.getElementById("demoModal").style.display = "none";
+        }
+
+        document.getElementById("demoForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            const name = document.getElementById("demoName").value;
+            const email = document.getElementById("demoEmail").value;
+            const phone = document.getElementById("demoPhone").value;
+            const company = document.getElementById("demoCompany").value;
+            const role = document.getElementById("demoRole").value;
+            const plan = document.getElementById("selectedPlan").value;
+            const message = document.getElementById("demoMessage").value;
+
+            console.log("Demo Form Submitted:", {
+                name, email, phone, company, role, plan, message
+            });
+
+            document.getElementById("demoSuccess").classList.remove("hidden");
+            addActivity(`📞 Demo / plan request submitted by ${name} for "${plan}"`);
+
+            setTimeout(() => {
+                closeModal();
+                document.getElementById("demoForm").reset();
+                document.getElementById("demoSuccess").classList.add("hidden");
+            }, 2000);
+        });
+
+        window.onclick = function (e) {
+            const modal = document.getElementById("demoModal");
+            if (e.target === modal) {
+                closeModal();
+            }
+        };
+
+        updateDashboard();
+    </script>
+</body>
+
+</html>
